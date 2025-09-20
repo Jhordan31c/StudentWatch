@@ -1,0 +1,25 @@
+# 📦 STUDENTWATCH PNPM WORKSPACE CONFIGURATION
+
+packages:
+  - 'frontend'
+  - 'backend'  # For any JS tools in backend if needed
+  
+# Shared dependencies that can be hoisted
+shared-workspace-lockfile: true
+
+# Dependency hoisting configuration  
+hoist-pattern:
+  - '*eslint*'
+  - '*prettier*'
+  - '*typescript*'
+  - '*vite*'
+  
+# Don't hoist these to avoid conflicts
+public-hoist-pattern:
+  - '*'
+  
+# pnpm configuration
+npmrc: |
+  auto-install-peers=true
+  strict-peer-dependencies=false
+  resolution-mode=highest
